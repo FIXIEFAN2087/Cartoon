@@ -10,7 +10,6 @@
     font-family: "PT Sans", Arial, sans-serif;
     background: linear-gradient(180deg, #10163a 0%, #1b2452 55%, #2a1f4e 100%);
     color: #fff; min-height: 100vh; padding: 24px 16px 60px;
-    background-attachment: fixed;
   }
   .stars {
     position: fixed; inset: 0; pointer-events: none; z-index: 0;
@@ -31,35 +30,14 @@
   header p { font-size: 18px; color: #cfd6ff; margin-top: 6px; }
   main { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; }
 
-  .tv { display: flex; justify-content: center; margin-bottom: 18px; }
-  .tv-body {
-    width: 100%; max-width: 760px; background: #5b3b8f;
-    border: 10px solid #3d2765; border-radius: 26px; padding: 14px;
-    box-shadow: 0 18px 40px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.15);
-  }
-  .screen {
-    position: relative; width: 100%; aspect-ratio: 16 / 9;
-    background: #0b0f2a; border-radius: 16px; overflow: hidden;
-    border: 4px solid #2a1a4a;
-  }
-  #placeholder {
-    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    flex-direction: column; gap: 12px; color: #8f9bd8; font-size: 24px;
-  }
-  #placeholder .face { font-size: 64px; color: #ffd966; }
-  iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: none; background: #000; }
-  .tv-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding: 0 8px; }
-  #status { font-size: 16px; color: #ffe9b3; }
-  .tv-knob { width: 18px; height: 18px; border-radius: 50%; background: #ffd966; box-shadow: inset -3px -3px 6px rgba(0,0,0,.4); }
+  /* Блок с телевизором больше не нужен */
+  #tv-wrapper { display: none; }
 
   #pult {
     background: #5b3b8f; border: 10px solid #3d2765; border-radius: 26px;
     padding: 16px; margin: 0 auto 26px; max-width: 760px;
     box-shadow: 0 14px 30px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.15);
   }
-  .progress-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-  #time { font-variant-numeric: tabular-nums; font-size: 15px; color: #fff; min-width: 92px; text-align: center; background: #3d2765; border-radius: 10px; padding: 4px 6px; }
-  input[type=range] { flex: 1; accent-color: #ffd966; height: 26px; cursor: pointer; }
   .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
   .btn {
     font-family: inherit; font-size: 17px; font-weight: bold; color: #2a1a4a;
@@ -70,18 +48,18 @@
   }
   .btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
   .btn:active { transform: translateY(1px); border-bottom-width: 3px; }
-  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-  .btn.small { font-size: 15px; padding: 10px 12px; }
-  .btn.big { background: #ff6b4a; border-bottom-color: #c73f22; color: #fff; font-size: 19px; padding: 14px 26px; }
   .btn svg { width: 26px; height: 26px; fill: currentColor; }
+  .btn.big { background: #ff6b4a; border-bottom-color: #c73f22; color: #fff; font-size: 19px; padding: 14px 26px; }
+  .btn.small { font-size: 15px; padding: 10px 12px; }
 
   .polka { margin-top: 8px; }
   .polka h2 { font-size: 24px; color: #ffd966; margin-bottom: 14px; text-align: center; }
   #cards { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
   .card {
-    width: 300px; max-width: 100%; border-radius: 20px; padding: 22px 18px; cursor: pointer;
+    width: 300px; max-width: 100%; border-radius: 20px; padding: 22px 18px;
     color: #fff; border: 4px solid rgba(255,255,255,.25); border-bottom-width: 8px;
     transition: transform .15s, box-shadow .15s; text-align: center;
+    text-decoration: none; display: block; /* ссылка как блок */
   }
   .card:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 12px 26px rgba(0,0,0,.45); }
   .card:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
@@ -94,65 +72,68 @@
 <div class="stars"></div>
 <header>
   <h1>Мой кинотеатр</h1>
-  <p>Нажми на мультсериал — и он включится на экране</p>
+  <p>Выбери мультсериал — и он откроется на отдельной странице</p>
 </header>
 <main>
-  <div class="tv">
-    <div class="tv-body">
-      <div class="screen" id="screen">
-        <div id="placeholder"><div class="face">☺</div><div>Что смотрим?</div></div>
-        <iframe id="player" allowfullscreen title="Экран кинотеатра"></iframe>
+  <!-- Блок с телевизором скрыт, так как теперь переход по ссылке -->
+  <div id="tv-wrapper">
+    <div class="tv">
+      <div class="tv-body">
+        <div class="screen" id="screen">
+          <div id="placeholder"><div class="face">☺</div><div>Что смотрим?</div></div>
+          <iframe id="player" allowfullscreen title="Экран кинотеатра"></iframe>
+        </div>
+        <div class="tv-foot"><span id="status">Ничего не включено</span><span class="tv-knob"></span></div>
       </div>
-      <div class="tv-foot"><span id="status">Ничего не включено</span><span class="tv-knob"></span></div>
     </div>
-  </div>
 
-  <div id="pult">
-    <div class="progress-row">
-      <input type="range" id="seekbar" min="0" max="100" value="0" step="0.1" aria-label="Перемотка">
-      <span id="time">0:00 / 0:00</span>
-    </div>
-    <div class="btn-row">
-      <button class="btn big" id="bPlay" title="Пуск и пауза (пробел)">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M8 5v14l11-7z"/></svg>
-        Пуск / пауза
-      </button>
-      <button class="btn small" id="bBack" title="Назад на 10 секунд">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6V3L5 8l6 5v-3.2c3.3 0 6 2.3 6 5.2 0 .9-.3 1.8-.8 2.6l1.5 1.2c.8-1.1 1.3-2.4 1.3-3.8 0-4-3.6-7.2-8-7.2z"/></svg>
-        Назад 10 с
-      </button>
-      <button class="btn small" id="bFwd" title="Вперёд на 10 секунд">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6V3l6 5-6 5v-3.2c-3.3 0-6 2.3-6 5.2 0 .9.3 1.8.8 2.6l-1.5 1.2C5.5 17.7 5 16.4 5 15c0-4 3.6-7.2 8-7.2z"/></svg>
-        Вперёд 10 с
-      </button>
-      <button class="btn small" id="bRestart" title="Смотреть сначала">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7c3.3 0 6 2.2 6 5s-2.7 5-6 5-6-2.2-6-5H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-7-8-7z"/></svg>
-        Сначала
-      </button>
-      <button class="btn small" id="bVolDown" title="Тише">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4zm10.5 3L18 8.5v7L14.5 12z"/></svg>
-        Тише
-      </button>
-      <button class="btn small" id="bVolUp" title="Громче">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4zm11 .5h2v-2h2v2h2v2h-2v2h-2v-2h-2v-2z"/></svg>
-        Громче
-      </button>
-      <button class="btn small" id="bMute" title="Звук вкл/выкл">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4zm12.6 3l2.7-2.7-1.4-1.4L15.2 10.6 12.5 7.9l-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>
-        Звук вкл/выкл
-      </button>
-      <button class="btn small" id="bPrev" title="Прошлый мультсериал">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
-        Прошлый
-      </button>
-      <button class="btn small" id="bNext" title="Следующий мультсериал">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"/></svg>
-        Следующий
-      </button>
-      <button class="btn small" id="bFull" title="Во весь экран">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg>
-        Весь экран
-      </button>
+    <div id="pult">
+      <div class="progress-row">
+        <input type="range" id="seekbar" min="0" max="100" value="0" step="0.1" aria-label="Перемотка">
+        <span id="time">0:00 / 0:00</span>
+      </div>
+      <div class="btn-row">
+        <button class="btn big" id="bPlay" title="Пуск и пауза (пробел)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M8 5v14l11-7z"/></svg>
+          Пуск / пауза
+        </button>
+        <button class="btn small" id="bBack" title="Назад на 10 секунд">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6V3L5 8l6 5v-3.2c3.3 0 6 2.3 6 5.2 0 .9-.3 1.8-.8 2.6l1.5 1.2c.8-1.1 1.3-2.4 1.3-3.8 0-4-3.6-7.2-8-7.2z"/></svg>
+          Назад 10 с
+        </button>
+        <button class="btn small" id="bFwd" title="Вперёд на 10 секунд">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6V3l6 5-6 5v-3.2c-3.3 0-6 2.3-6 5.2 0 .9.3 1.8.8 2.6l-1.5 1.2C5.5 17.7 5 16.4 5 15c0-4 3.6-7.2 8-7.2z"/></svg>
+          Вперёд 10 с
+        </button>
+        <button class="btn small" id="bRestart" title="Смотреть сначала">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7c3.3 0 6 2.2 6 5s-2.7 5-6 5-6-2.2-6-5H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-7-8-7z"/></svg>
+          Сначала
+        </button>
+        <button class="btn small" id="bVolDown" title="Тише">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4zm10.5 3L18 8.5v7L14.5 12z"/></svg>
+          Тише
+        </button>
+        <button class="btn small" id="bVolUp" title="Громче">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4zm11 .5h2v-2h2v2h2v2h-2v2h-2v-2h-2v-2z"/></svg>
+          Громче
+        </button>
+        <button class="btn small" id="bMute" title="Звук вкл/выкл">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4zm12.6 3l2.7-2.7-1.4-1.4L15.2 10.6 12.5 7.9l-1.4 1.4 2.7 2.7-2.7 2.7 1.4-1.4z"/></svg>
+          Звук вкл/выкл
+        </button>
+        <button class="btn small" id="bPrev" title="Прошлый мультсериал">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+          Прошлый
+        </button>
+        <button class="btn small" id="bNext" title="Следующий мультсериал">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"/></svg>
+          Следующий
+        </button>
+        <button class="btn small" id="bFull" title="Во весь экран">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg>
+          Весь экран
+        </button>
+      </div>
     </div>
   </div>
 
@@ -163,106 +144,48 @@
 </main>
 <script>
 // ============================================================
-//  СПИСОК МУЛЬТИКОВ — новый мультсериал добавляй ОДНОЙ строкой:
-//  { название: "Название", файл: "имя-страницы.html", цвет: "#7fb8e8" },
+// СПИСОК МУЛЬТИКОВ — теперь это ссылки на страницы
+// { название: "Название", файл: "имя-страницы.html", цвет: "#7fb8e8" }
 // ============================================================
 const МУЛЬТИКИ = [
   { название: "Смешариктер", файл: "smeshariki.html", цвет: "#3fa66a" },
   { название: "Аркадий Паровозов көмекке қарай жүр!", файл: "arkadiy.html", цвет: "#d94f35" },
 ];
 
-const $ = (id) => document.getElementById(id);
-const player = $("player"), placeholder = $("placeholder"), statusEl = $("status");
-const seekbar = $("seekbar"), timeEl = $("time"), playIcon = $("playIcon");
-let cur = -1; // какой мультсериал включён
+const cardsBox = document.getElementById("cards");
 
-const ICON_PLAY = "M8 5v14l11-7z";
-const ICON_PAUSE = "M6 5h4v14H6zm8 0h4v14h-4z";
-
-function fmt(s) {
-  if (!isFinite(s)) return "0:00";
-  s = Math.max(0, Math.round(s));
-  return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
-}
-
-// Полка с мультсериалами
-const cardsBox = $("cards");
-МУЛЬТИКИ.forEach((м, i) => {
-  const card = document.createElement("button");
+МУЛЬТИКИ.forEach((м) => {
+  const card = document.createElement("a");
   card.className = "card";
+  card.href = м.файл; // переход на страницу
   card.style.background = м.цвет;
   card.setAttribute("aria-label", "Смотреть: " + м.название);
+
   const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   icon.setAttribute("viewBox", "0 0 24 24");
   const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
   p.setAttribute("d", "M4 5h16v14H4zm2 2v10h12V7zm3 1.5l5 3.5-5 3.5z");
   icon.appendChild(p);
+
   const name = document.createElement("div");
   name.className = "name";
-  name.textContent = м.название;      // название — как текст, безопасно
+  name.textContent = м.название;
+
   const hint = document.createElement("div");
   hint.className = "hint";
   hint.textContent = "Смотреть ▸";
+
   card.append(icon, name, hint);
-  card.addEventListener("click", () => открыть(i));
   cardsBox.appendChild(card);
 });
 
-function открыть(i) {
-  cur = i;
-  placeholder.style.display = "none";
-  player.style.display = "block";
-  if (player.getAttribute("src") !== МУЛЬТИКИ[i].файл) player.src = МУЛЬТИКИ[i].файл;
-  statusEl.textContent = "Сейчас смотрим: " + МУЛЬТИКИ[i].название;
-}
-
-function send(cmd, extra) {
-  if (cur < 0 || !player.contentWindow) return;
-  player.contentWindow.postMessage(Object.assign({ cmd: cmd }, extra || {}), "*");
-}
-
-function setPlayingIcon(playing) { playIcon.setAttribute("d", playing ? ICON_PAUSE : ICON_PLAY); }
-
-// Что отвечает экран
-window.addEventListener("message", (e) => {
-  const m = e.data;
-  if (!m || m.type !== "state") return;
-  setPlayingIcon(m.playing);
-  timeEl.textContent = fmt(m.t) + " / " + fmt(m.d);
-  if (isFinite(m.d) && m.d > 0) seekbar.value = Math.min(100, (m.t / m.d) * 100);
-});
-
-$("bPlay").addEventListener("click", () => send("toggle"));
-$("bBack").addEventListener("click", () => send("seek", { sec: -10 }));
-$("bFwd").addEventListener("click", () => send("seek", { sec: 10 }));
-$("bRestart").addEventListener("click", () => send("seek", { sec: -9999 }));
-$("bMute").addEventListener("click", () => send("mute"));
-$("bVolDown").addEventListener("click", () => send("vol", { d: -0.15 }));
-$("bVolUp").addEventListener("click", () => send("vol", { d: 0.15 }));
-$("bFull").addEventListener("click", () => $("screen").requestFullscreen && $("screen").requestFullscreen());
-
-function листать(шаг) {
-  if (МУЛЬТИКИ.length === 0) return;
-  const i = cur < 0 ? 0 : (cur + шаг + МУЛЬТИКИ.length) % МУЛЬТИКИ.length;
-  открыть(i);
-}
-$("bPrev").addEventListener("click", () => листать(-1));
-$("bNext").addEventListener("click", () => листать(1));
-
-seekbar.addEventListener("input", () => {
-  // время из подсказки экрана хранит последний ответ
-  const m = lastState;
-  if (m && isFinite(m.d) && m.d > 0) send("seekTo", { sec: (seekbar.value / 100) * m.d });
-});
-let lastState = null;
-window.addEventListener("message", (e) => { if (e.data && e.data.type === "state") lastState = e.data; });
-
-// Клавиатура: пробел — пуск/пауза, стрелки — перемотка
-document.addEventListener("keydown", (e) => {
-  if (e.target.tagName === "INPUT") return;
-  if (e.code === "Space") { e.preventDefault(); send("toggle"); }
-  if (e.code === "ArrowLeft") send("seek", { sec: -10 });
-  if (e.code === "ArrowRight") send("seek", { sec: 10 });
+// Кнопки пульта теперь не нужны, но можно оставить для красоты
+// или убрать из HTML, если они не используются.
+document.querySelectorAll(".btn").forEach(btn => {
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    alert("Теперь управление происходит на странице самого мультфильма");
+  });
 });
 </script>
 </body>
