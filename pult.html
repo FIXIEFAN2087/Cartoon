@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кинотеатр для детей — Пульт</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; padding: 16px;
+  font-family: "PT Sans", Arial, sans-serif; color: #33385c;
+  background: linear-gradient(160deg, #FFF6E5 0%, #FFE9F0 55%, #E4F2FF 100%);
+}
+.страница { max-width: 860px; margin: 0 auto; }
+h1 { font-size: 30px; margin: 6px 0 14px; text-align: center; }
+h1 .звезда { display: inline-block; margin-right: 8px; }
+
+.телевизор { position: relative; margin: 0 auto 14px; max-width: 760px; }
+.рамка-тв {
+  background: #4a4f7a; border-radius: 22px; padding: 14px 14px 12px;
+  box-shadow: 0 10px 24px rgba(74, 79, 122, .25);
+}
+.ножка { width: 130px; height: 16px; background: #4a4f7a; border-radius: 0 0 12px 12px; margin: 0 auto; }
+.экран { position: relative; background: #101530; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; }
+.экран iframe { width: 100%; height: 100%; border: 0; display: block; background: #101530; }
+.антенна { display: flex; justify-content: center; gap: 90px; height: 34px; }
+.антенна span { width: 4px; background: #4a4f7a; border-radius: 4px; }
+.антенна span:first-child { transform: rotate(-28deg); transform-origin: bottom; }
+.антенна span:last-child { transform: rotate(28deg); transform-origin: bottom; }
+.подсказка {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; color: #fff; text-align: center; padding: 20px; background: #101530;
+}
+.подсказка .тел { font-size: 44px; }
+.подсказка .текст { font-size: 20px; max-width: 420px; }
+
+.инфо {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  max-width: 760px; margin: 0 auto 12px; font-size: 17px;
+}
+.что-смотрим { font-weight: bold; }
+.время { font-variant-numeric: tabular-nums; color: #555b82; }
+
+.пульт {
+  max-width: 760px; margin: 0 auto 18px; background: #fff; border: 3px solid #4a4f7a;
+  border-radius: 18px; padding: 12px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+}
+.кнопка {
+  font-family: inherit; font-size: 16px; font-weight: bold; color: #33385c;
+  background: #FFF3D6; border: 2px solid #E8B84B; border-radius: 12px;
+  padding: 10px 14px; cursor: pointer; transition: transform .12s, background .12s;
+}
+.кнопка:hover { background: #FFE7A8; transform: translateY(-2px); }
+.кнопка:active { transform: translateY(1px); }
+.кнопка:focus-visible { outline: 3px solid #FF9F4A; }
+.кнопка.главная { background: #FF9F4A; border-color: #E07C1F; color: #fff; }
+.кнопка.главная:hover { background: #FFB06B; }
+.кнопка.переключить { background: #E4F2FF; border-color: #7FB8E8; }
+.кнопка.переключить:hover { background: #CFE6FA; }
+
+.полка-блок { max-width: 760px; margin: 0 auto; }
+.полка-подпись { font-size: 19px; font-weight: bold; margin: 4px 0 8px; }
+.полка {
+  background: linear-gradient(180deg, #C98A4B, #B3763B); border-radius: 10px;
+  padding: 14px 14px 10px; display: flex; flex-wrap: wrap; gap: 12px;
+}
+.билет {
+  flex: 1 1 220px; min-width: 200px; border: 0; cursor: pointer; text-align: left;
+  border-radius: 12px; padding: 12px 14px; color: #fff; font-family: inherit;
+  transition: transform .12s, box-shadow .12s;
+}
+.билет:hover { transform: translateY(-3px); box-shadow: 0 8px 16px rgba(0,0,0,.2); }
+.билет:focus-visible { outline: 3px solid #fff; }
+.билет .имя { font-weight: bold; font-size: 17px; margin-bottom: 4px; }
+.билет .серия { font-size: 14px; opacity: .92; }
+.билет.сейчас { outline: 4px solid #fff; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="страница">
+  <h1><span class="звезда">🎬</span>Кинотеатр для детей</h1>
+
+  <div class="телевизор">
+    <div class="антенна"><span></span><span></span></div>
+    <div class="рамка-тв">
+      <div class="экран">
+        <iframe id="плеер" src="about:blank" title="Экран кинотеатра"></iframe>
+        <div class="подсказка" id="заставка">
+          <div class="тел">📺</div>
+          <div class="текст">Выбери билет на полке внизу — и мультик включится!</div>
+        </div>
+      </div>
+    </div>
+    <div class="ножка"></div>
+  </div>
+
+  <div class="инфо">
+    <div class="что-смотрим" id="название">Что смотрим?</div>
+    <div class="время" id="время"></div>
+  </div>
+
+  <div class="пульт" role="group" aria-label="Пульт">
+    <button class="кнопка главная" id="пуск">▶ Пуск / пауза</button>
+    <button class="кнопка" id="назад">⏪ 10 с</button>
+    <button class="кнопка" id="вперёд">⏩ 10 с</button>
+    <button class="кнопка" id="сначала">⟲ Сначала</button>
+    <button class="кнопка" id="тише">🔉 Тише</button>
+    <button class="кнопка" id="громче">🔊 Громче</button>
+    <button class="кнопка" id="звук">🔇 Звук вкл/выкл</button>
+    <button class="кнопка переключить" id="прошлый">⬅ Прошлый</button>
+    <button class="кнопка переключить" id="следующий">Следующий ➡</button>
+    <button class="кнопка" id="весьЭкран">⛶ Весь экран</button>
+  </div>
+
+  <div class="полка-блок">
+    <div class="полка-подпись">🎫 Полка с билетами</div>
+    <div class="полка" id="полка"></div>
+  </div>
+</div>
+
+<script>
+/* ===== СПИСОК МУЛЬТИКОВ: добавляй новый мультик одной строкой ===== */
+const мультики = [
+  { название: "Смешариктер", серия: "Орындық!", файл: "smeshariki.html", цвет: "#7FB8E8" },
+  { название: "Аркадий Паровозов көмекке қарай жүр!", серия: "Ваннада су тасқыны болмасын!", файл: "arkadiy.html", цвет: "#F6A6C1" }
+];
+/* ==================================================================== */
+
+const плеер = document.getElementById("плеер");
+const заставка = document.getElementById("заставка");
+const название = document.getElementById("название");
+const время = document.getElementById("время");
+const полка = document.getElementById("полка");
+let канал = -1;
+
+function минСек(с) {
+  if (!isFinite(с) || с < 0) с = 0;
+  const м = Math.floor(с / 60), х = Math.floor(с % 60);
+  return м + ":" + (х < 10 ? "0" : "") + х;
+}
+
+мультики.forEach((м, i) => {
+  const б = document.createElement("button");
+  б.className = "билет";
+  б.style.background = м.цвет;
+  const имя = document.createElement("div"); имя.className = "имя";
+  const серия = document.createElement("div"); серия.className = "серия";
+  имя.textContent = м.название;
+  серия.textContent = м.серия;
+  б.addEventListener("click", () => включить(i));
+  полка.appendChild(б);
+});
+
+function включить(i) {
+  if (i < 0 || i >= мультики.length) return;
+  канал = i;
+  плеер.src = мультики[i].файл;
+  заставка.style.display = "none";
+  название.textContent = мультики[i].название + " — " + мультики[i].серия;
+  время.textContent = "0:00 / 0:00";
+  [...полка.children].forEach((б, k) => б.classList.toggle("сейчас", k === i));
+}
+
+function команда(сmd, ещё) {
+  if (канал < 0) return;
+  плеер.contentWindow.postMessage(Object.assign({ cmd: сmd }, ещё || {}), "*");
+}
+
+document.getElementById("пуск").addEventListener("click", () => команда("toggle"));
+document.getElementById("назад").addEventListener("click", () => команда("seek", { сек: -10 }));
+document.getElementById("вперёд").addEventListener("click", () => команда("seek", { сек: 10 }));
+document.getElementById("сначала").addEventListener("click", () => команда("restart"));
+document.getElementById("тише").addEventListener("click", () => команда("volume", { дельта: -0.1 }));
+document.getElementById("громче").addEventListener("click", () => команда("volume", { дельта: 0.1 }));
+document.getElementById("звук").addEventListener("click", () => команда("mute"));
+document.getElementById("прошлый").addEventListener("click", () => включить((канал - 1 + мультики.length) % мультики.length));
+document.getElementById("следующий").addEventListener("click", () => включить((канал + 1) % мультики.length));
+document.getElementById("весьЭкран").addEventListener("click", () => {
+  if (document.fullscreenElement) { document.exitFullscreen(); }
+  else if (плеер.requestFullscreen) { плеер.requestFullscreen(); }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "BUTTON") return;
+  if (e.code === "Space") { e.preventDefault(); команда("toggle"); }
+  else if (e.code === "ArrowLeft") команда("seek", { сек: -10 });
+  else if (e.code === "ArrowRight") команда("seek", { сек: 10 });
+});
+
+window.addEventListener("message", (событ) => {
+  const д = событ.data || {};
+  if (д.type !== "статус") return;
+  if (д.играет) заставка.style.display = "none";
+  время.textContent = минСек(д.т) + " / " + минСек(д.длит) + (д.безЗвука ? " 🔇" : "");
+});
+</script>
+</body>
+</html>
