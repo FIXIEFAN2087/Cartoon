@@ -5,188 +5,181 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Аркадий Паровозов көмекке қарай жүр!</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: "PT Sans", Arial, sans-serif;
-    background: linear-gradient(180deg, #a02a1a 0%, #5f160e 100%);
-    color: #fff; min-height: 100vh; padding: 20px 14px 50px;
-  }
-  header { text-align: center; margin-bottom: 18px; }
-  header svg { width: 84px; height: 84px; }
-  header h1 { font-size: 34px; margin-top: 8px; text-shadow: 0 3px 0 rgba(0,0,0,.3); }
-  header p { font-size: 16px; opacity: .85; margin-top: 4px; }
-  main { max-width: 760px; margin: 0 auto; }
-  .screen {
-    position: relative; width: 100%; aspect-ratio: 16 / 9;
-    background: #0b0f2a; border-radius: 18px; overflow: hidden;
-    border: 5px solid rgba(255,255,255,.25); box-shadow: 0 16px 36px rgba(0,0,0,.4);
-  }
-  video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
-  .note {
-    position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
-    text-align: center; padding: 20px; font-size: 18px; color: #ffd966;
-  }
-  .visible { display: flex !important; }
-  .controls { display: none; margin-top: 14px; gap: 8px; flex-wrap: wrap; justify-content: center; }
-  .controls.show { display: flex; }
-  .btn {
-    font-family: inherit; font-size: 16px; font-weight: bold; cursor: pointer;
-    background: rgba(255,255,255,.92); color: #222; border: 0;
-    border-bottom: 4px solid rgba(0,0,0,.25); border-radius: 12px; padding: 10px 14px;
-  }
-  .btn:hover { filter: brightness(.95); }
-  .btn:focus-visible { outline: 3px solid #ffd966; outline-offset: 2px; }
-  .now { text-align: center; margin-top: 12px; font-size: 17px; color: #ffe9b3; }
-  h2 { font-size: 24px; margin: 26px 0 12px; text-align: center; text-shadow: 0 2px 0 rgba(0,0,0,.3); }
-  #series { display: flex; flex-direction: column; gap: 12px; max-width: 520px; margin: 0 auto; }
-  .ep {
-    display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer;
-    background: rgba(255,255,255,.94); color: #222; border: 0;
-    border-bottom: 5px solid rgba(0,0,0,.22); border-radius: 16px; padding: 14px 16px;
-    transition: transform .12s;
-  }
-  .ep:hover { transform: translateY(-2px); }
-  .ep:focus-visible { outline: 3px solid #ffd966; outline-offset: 2px; }
-  .ep .num {
-    min-width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    font-weight: bold; font-size: 17px; color: #fff; background: #ffd966;
-  }
-  .ep .t { font-size: 18px; font-weight: bold; }
-  .ep .active-tag { margin-left: auto; font-size: 14px; color: #ffd966; font-weight: bold; }
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 20% -10%,#2a1e5c 0%,#16123a 55%,#0e0b26 100%);font-family:'Segoe UI',Roboto,system-ui,sans-serif;color:#fff;display:flex;justify-content:center}
+.wrap{width:100%;max-width:860px;padding:16px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.logo{font-size:42px}
+h1{margin:0;color:#ffd54a;font-size:clamp(22px,4.5vw,32px);text-shadow:0 2px 0 #7a4a00}
+.screen{position:relative;aspect-ratio:16/9;background:#0b0b20;border-radius:14px;overflow:hidden;border:3px solid #2a1e5c}
+video{width:100%;height:100%;display:block;background:#000}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0b0b20;color:#cfc6ff;font-weight:700;text-align:center;padding:12px;font-size:17px}
+.ov-emoji{font-size:52px}
+.big-play{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:70px;color:#ffd54a;cursor:pointer;text-shadow:0 0 26px #ffd54a88;user-select:none}
+.series{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.series-title{width:100%;color:#cfc6ff;font-size:14px;font-weight:700;letter-spacing:.5px}
+.ep{border:0;border-radius:14px;padding:13px 18px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;color:#3a2b10;background:#ffd54a;box-shadow:0 3px 0 #c9a52e;transition:transform .05s}
+.ep:active{transform:translateY(2px);box-shadow:0 1px 0 #c9a52e}
+.ep.active{background:#ff7043;color:#fff;box-shadow:0 3px 0 #b23f1f}
+.own-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.own-controls .btn{border:0;border-radius:14px;font-family:inherit;font-weight:700;font-size:15px;padding:12px 16px;cursor:pointer;color:#3a2b10;background:#ffd54a;box-shadow:0 3px 0 #c9a52e}
+.own-controls .btn.primary{background:#ff7043;color:#fff;box-shadow:0 3px 0 #b23f1f}
+.hint{margin-top:10px;color:#8f84c9;font-size:13px;text-align:center}
+
+.spinner{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(11,11,32,.72);z-index:6}
+.spinner.show{display:flex}
+.spin{width:58px;height:58px;border-radius:50%;border:6px solid rgba(255,255,255,.15);border-top-color:#ffd54a;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sp-text{color:#cfc6ff;font-weight:700;font-size:15px}
+@media (prefers-reduced-motion: reduce){.spin{animation-duration:2.6s}}
+
+body.embedded .wrap{padding:10px}
+body.embedded header{display:none}
+body.embedded .series{margin-top:8px}
 </style>
 </head>
 <body>
-<header>
-<svg viewBox="0 0 100 100" aria-hidden="true">
-  <rect x="18" y="30" width="64" height="34" rx="8" fill="#e8452e"/>
-  <rect x="30" y="18" width="40" height="16" rx="4" fill="#e8452e"/>
-  <rect x="36" y="22" width="28" height="8" rx="2" fill="#8fd4f5"/>
-  <circle cx="32" cy="68" r="9" fill="#333"/><circle cx="32" cy="68" r="4" fill="#999"/>
-  <circle cx="68" cy="68" r="9" fill="#333"/><circle cx="68" cy="68" r="4" fill="#999"/>
-  <rect x="70" y="38" width="8" height="10" rx="2" fill="#ffd966"/>
-  <rect x="22" y="38" width="20" height="8" rx="3" fill="#ffd966"/>
-  <circle cx="50" cy="47" r="5" fill="#ffd966"/>
-</svg>
-  <h1>Аркадий Паровозов көмекке қарай жүр!</h1>
-  <p>Спасатель Аркадий уже спешит на помощь!</p>
-</header>
-<main>
+<div class="wrap">
+  <header><div class="logo"> </div><h1>Аркадий Паровозов көмекке қарай жүр!</h1></header>
   <div class="screen">
     <video id="video" playsinline preload="metadata"></video>
-    <div class="note" id="note"></div>
+    <div class="overlay" id="overlay">
+      <div class="ov-emoji">🍿</div>
+      <div id="ovText">Выбери серию ниже 👇</div>
+    </div>
+    <div class="big-play" id="bigPlay">▶</div>
+  <div class="spinner" id="spinner"><div class="spin"></div><div class="sp-text" id="spText">Загружаю…</div></div>
+
   </div>
-  <div class="controls" id="controls">
-    <button class="btn" id="bToggle">Пуск / пауза</button>
-    <button class="btn" id="bBack">−10 с</button>
-    <button class="btn" id="bFwd">+10 с</button>
-    <button class="btn" id="bRestart">Сначала</button>
-    <button class="btn" id="bMute">Звук вкл/выкл</button>
-    <button class="btn" id="bFull">Весь экран</button>
+  <div class="series" id="series"><div class="series-title">СЕРИИ:</div></div>
+  <div class="own-controls" id="ownControls">
+    <button class="btn primary" id="cPlay">▶ Пуск / пауза</button>
+    <button class="btn" id="cBack">↩ Назад 10 с</button>
+    <button class="btn" id="cFwd">↪ Вперёд 10 с</button>
+    <button class="btn" id="cRestart">⟳ Сначала</button>
+    <button class="btn" id="cMute">🔇 Звук</button>
+    <button class="btn" id="cFull">⛶ Весь экран</button>
   </div>
-  <div class="now" id="now"></div>
-  <h2>Серии</h2>
-  <div id="series"></div>
-</main>
+  <div class="hint">Нажми на серию — мультик начнётся сразу</div>
+</div>
+
 <script>
+// Название мультсериала
+const НАЗВАНИЕ="Аркадий Паровозов көмекке қарай жүр!";
 // ============================================================
-//  СПИСОК СЕРИЙ — новая серия добавляй ОДНОЙ строкой:
-//  { серия: "Название серии", файл: "имя-файла.mp4" },
+//  СЕРИИ — новая серия добавляется ОДНОЙ строкой:
+//  { серия:"Название серии", файл:"имя_файла.mp4" },
 // ============================================================
-const СЕРИИ = [
-  { серия: "Ваннада су тасқыны болмасын!", файл: "ap1.mp4" },
-  // Новая серия добавляй сюда одной строкой:
-  // { серия: "Серия 2", файл: "ap2.mp4" },
+const СЕРИИ=[
+  { серия:"Ваннада су тасқыны болмасын!", файл:"ap1.mp4" }
 ];
 
-const $ = (id) => document.getElementById(id);
-const video = $("video"), note = $("note"), controls = $("controls"), nowEl = $("now");
-let активная = -1;
+const $=id=>document.getElementById(id);
+const video=$('video'), overlay=$('overlay'), ovText=$('ovText'), bigPlay=$('bigPlay'), seriesBox=$('series');
+const embedded=window.parent!==window;
+if(embedded){ document.body.classList.add('embedded'); $('ownControls').style.display='none'; }
 
-function fmt(s) {
-  if (!isFinite(s)) return "0:00";
-  s = Math.max(0, Math.round(s));
-  return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+const spinner=$('spinner'), spText=$('spText');
+function showSpinner(v){ spinner.classList.toggle('show', v); }
+video.addEventListener('waiting',()=>showSpinner(true));
+video.addEventListener('playing',()=>showSpinner(false));
+video.addEventListener('canplay',()=>showSpinner(false));
+video.addEventListener('seeking',()=>{ if(idx>=0 && !video.ended) showSpinner(true); });
+video.addEventListener('seeked',()=>showSpinner(false));
+
+let idx=-1, lastSend=0;
+
+function report(force){
+  if(!embedded)return;
+  const now=Date.now();
+  if(!force && now-lastSend<400)return;
+  lastSend=now;
+  parent.postMessage({type:'state', title:НАЗВАНИЕ,
+    episode:idx>=0?СЕРИИ[idx].серия:'', selected:idx>=0,
+    playing:!video.paused && !video.ended && video.readyState>=2,
+    time:video.currentTime||0,
+    dur:isFinite(video.duration)?video.duration:0},'*');
 }
 
-function сообщить() {
-  try {
-    parent.postMessage({
-      type: "state",
-      playing: !video.paused && !video.ended,
-      t: video.currentTime, d: video.duration,
-      name: активная >= 0 ? СЕРИИ[активная].серия : ""
-    }, "*");
-  } catch (e) {}
+function markActive(){
+  const btns=seriesBox.querySelectorAll('.ep');
+  btns.forEach((b,i)=>b.classList.toggle('active',i===idx));
 }
 
-function играть(i) {
-  активная = i;
-  note.classList.remove("visible");
-  video.src = СЕРИИ[i].файл;
-  video.play().catch(() => {});
-  controls.classList.add("show");
-  nowEl.textContent = "Сейчас играет: серия " + (i + 1) + " — «" + СЕРИИ[i].серия + "»";
-  отметить();
+function выбрать(i){
+  if(idx===i && video.currentSrc){ togglePlay(); return; }
+  idx=i;
+  video.src=СЕРИИ[i].файл;
+  overlay.style.display='none'; bigPlay.style.display='none'; showSpinner(true);
+  ovText.textContent='Загружаю…';
+  video.play().catch(()=>{ bigPlay.style.display='flex'; });
+  markActive(); report(true);
 }
 
-function отметить() {
-  document.querySelectorAll(".ep").forEach((кн, i) => {
-    let tag = кн.querySelector(".active-tag");
-    if (i === активная) {
-      if (!tag) { tag = document.createElement("span"); tag.className = "active-tag"; кн.appendChild(tag); }
-      tag.textContent = "▶ играет";
-    } else if (tag) tag.remove();
-  });
+function togglePlay(){
+  if(idx<0){ if(СЕРИИ.length>0) выбрать(0); return; }
+  if(video.paused){ video.play().catch(()=>{}); } else { video.pause(); }
 }
 
-// Полка серий
-const list = $("series");
-СЕРИИ.forEach((с, i) => {
-  const b = document.createElement("button");
-  b.className = "ep";
-  const num = document.createElement("span");
-  num.className = "num"; num.textContent = String(i + 1);
-  const t = document.createElement("span");
-  t.className = "t"; t.textContent = с.серия;
-  b.append(num, t);
-  b.addEventListener("click", () => играть(i));
-  list.appendChild(b);
+function шаг(d){ const n=idx+d; if(n>=0 && n<СЕРИИ.length) выбрать(n); }
+
+// Рисуем список серий
+СЕРИИ.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.className='ep';
+  b.textContent=(i+1)+'. '+s.серия;
+  b.onclick=()=>выбрать(i);
+  seriesBox.appendChild(b);
 });
 
-video.addEventListener("error", () => {
-  if (!video.src) return;
-  const имя = СЕРИИ[активная] ? СЕРИИ[активная].файл : "видеофайл";
-  note.textContent = "Не нашла файл «" + имя + "». Положи его в ту же папку, где лежит эта страница.";
-  note.classList.add("visible");
-});
-video.addEventListener("timeupdate", сообщить);
-video.addEventListener("play", сообщить);
-video.addEventListener("pause", сообщить);
-video.addEventListener("ended", сообщить);
+// Кнопки для отдельного открытия страницы
+function действие(cmd){
+  switch(cmd){
+    case 'toggle': togglePlay(); break;
+    case 'back10': if(isFinite(video.duration))video.currentTime=Math.max(0,video.currentTime-10); break;
+    case 'fwd10': if(isFinite(video.duration))video.currentTime=Math.min(video.duration,video.currentTime+10); break;
+    case 'restart': video.currentTime=0; break;
+    case 'quieter': video.volume=Math.max(0,video.volume-0.15); video.muted=false; break;
+    case 'louder': video.volume=Math.min(1,video.volume+0.15); video.muted=false; break;
+    case 'mute': video.muted=!video.muted; break;
+    case 'prev': шаг(-1); break;
+    case 'next': шаг(1); break;
+  }
+  report(true);
+}
+$('cPlay').onclick=()=>действие('toggle');
+$('cBack').onclick=()=>действие('back10');
+$('cFwd').onclick=()=>действие('fwd10');
+$('cRestart').onclick=()=>действие('restart');
+$('cMute').onclick=()=>действие('mute');
+$('cFull').onclick=()=>{ if(document.fullscreenElement){document.exitFullscreen();} else if(video.requestFullscreen){video.requestFullscreen();} };
 
-$("bToggle").addEventListener("click", () => { if (video.paused) video.play().catch(() => {}); else video.pause(); });
-$("bBack").addEventListener("click", () => video.currentTime = Math.max(0, video.currentTime - 10));
-$("bFwd").addEventListener("click", () => video.currentTime = Math.min(video.duration || 0, video.currentTime + 10));
-$("bRestart").addEventListener("click", () => { video.currentTime = 0; video.play().catch(() => {}); });
-$("bMute").addEventListener("click", () => video.muted = !video.muted);
-$("bFull").addEventListener("click", () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); });
+bigPlay.onclick=togglePlay;
 
-document.addEventListener("keydown", (e) => {
-  if (e.code === "Space") { e.preventDefault(); if (video.paused) video.play().catch(() => {}); else video.pause(); }
-  if (e.code === "ArrowLeft") video.currentTime = Math.max(0, video.currentTime - 10);
-  if (e.code === "ArrowRight") video.currentTime = Math.min(video.duration || 0, video.currentTime + 10);
+// Команды с пульта
+window.addEventListener('message',e=>{
+  const d=e.data||{};
+  if(d.type!=='cmd')return;
+  if(d.cmd==='seek'){ video.currentTime=+d.value; report(true); return; }
+  действие(d.cmd);
 });
 
-// Команды от пульта
-window.addEventListener("message", (e) => {
-  const m = e.data; if (!m || !m.cmd) return;
-  if (m.cmd === "toggle") { if (video.src) { if (video.paused) video.play().catch(() => {}); else video.pause(); } }
-  if (m.cmd === "seek" && video.src) video.currentTime = Math.max(0, video.currentTime + m.sec);
-  if (m.cmd === "seekTo" && video.src) video.currentTime = m.sec;
-  if (m.cmd === "mute") video.muted = !video.muted;
-  if (m.cmd === "vol" && video.src) video.volume = Math.min(1, Math.max(0, video.volume + m.d));
+// Состояние видео
+video.addEventListener('play',()=>{ overlay.style.display='none'; bigPlay.style.display='none'; report(true); });
+video.addEventListener('pause',()=>{ if(idx>=0){ bigPlay.style.display='flex'; } report(true); });
+video.addEventListener('timeupdate',()=>report(false));
+video.addEventListener('loadedmetadata',()=>report(true));
+video.addEventListener('ended',()=>{ if(idx<СЕРИИ.length-1){ шаг(1); } else { report(true); } });
+video.addEventListener('error',()=>{
+  if(idx<0)return;
+  overlay.style.display='flex';
+  ovText.innerHTML='Не нашёл файл «'+СЕРИИ[idx].файл+'» 😿<br>Положи его рядом с этой страницей';
+  bigPlay.style.display='none';
+  showSpinner(false);
+  report(true);
 });
-setInterval(сообщить, 500);
+
+report(true);
 </script>
 </body>
 </html>
