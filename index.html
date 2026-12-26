@@ -3,189 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Мой кинотеатр</title>
+<title>Cookie</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: "PT Sans", Arial, sans-serif;
-    background: linear-gradient(180deg, #10163a 0%, #1b2452 55%, #2a1f4e 100%);
-    color: #fff; min-height: 100vh; padding: 24px 16px 60px;
-  }
-  .stars {
-    position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    background-image:
-      radial-gradient(2px 2px at 12% 20%, #fff 50%, transparent 51%),
-      radial-gradient(2px 2px at 80% 10%, #ffe9a8 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 65% 35%, #fff 50%, transparent 51%),
-      radial-gradient(2px 2px at 30% 60%, #cfe3ff 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 90% 55%, #fff 50%, transparent 51%),
-      radial-gradient(2px 2px at 45% 12%, #ffd9e8 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 8% 78%, #fff 50%, transparent 51%),
-      radial-gradient(2px 2px at 55% 85%, #ffe9a8 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 70% 70%, #fff 50%, transparent 51%),
-      radial-gradient(2px 2px at 22% 40%, #fff 50%, transparent 51%);
-  }
-  header { position: relative; z-index: 1; text-align: center; margin-bottom: 22px; }
-  header h1 { font-size: 40px; letter-spacing: 1px; color: #ffd966; text-shadow: 0 3px 0 rgba(0,0,0,.35); }
-  header p { font-size: 18px; color: #cfd6ff; margin-top: 6px; }
-  main { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; }
-
-  /* Блок с телевизором больше не нужен */
-  #tv-wrapper { display: none; }
-
-  #pult {
-    background: #5b3b8f; border: 10px solid #3d2765; border-radius: 26px;
-    padding: 16px; margin: 0 auto 26px; max-width: 760px;
-    box-shadow: 0 14px 30px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.15);
-  }
-  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-  .btn {
-    font-family: inherit; font-size: 17px; font-weight: bold; color: #2a1a4a;
-    background: #ffd966; border: 0; border-bottom: 5px solid #d9a72e;
-    border-radius: 14px; padding: 12px 16px; cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; gap: 4px;
-    transition: transform .12s, filter .12s;
-  }
-  .btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
-  .btn:active { transform: translateY(1px); border-bottom-width: 3px; }
-  .btn svg { width: 26px; height: 26px; fill: currentColor; }
-  .btn.big { background: #ff6b4a; border-bottom-color: #c73f22; color: #fff; font-size: 19px; padding: 14px 26px; }
-  .btn.small { font-size: 15px; padding: 10px 12px; }
-
-  .polka { margin-top: 8px; }
-  .polka h2 { font-size: 24px; color: #ffd966; margin-bottom: 14px; text-align: center; }
-  #cards { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
-  .card {
-    width: 300px; max-width: 100%; border-radius: 20px; padding: 22px 18px;
-    color: #fff; border: 4px solid rgba(255,255,255,.25); border-bottom-width: 8px;
-    transition: transform .15s, box-shadow .15s; text-align: center;
-    text-decoration: none; display: block; /* ссылка как блок */
-  }
-  .card:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 12px 26px rgba(0,0,0,.45); }
-  .card:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-  .card .name { font-size: 21px; font-weight: bold; line-height: 1.25; }
-  .card .hint { font-size: 15px; opacity: .85; margin-top: 8px; }
-  .card svg { width: 54px; height: 54px; margin-bottom: 10px; fill: rgba(255,255,255,.9); }
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 20% -10%,#2a1e5c 0%,#16123a 55%,#0e0b26 100%);font-family:'Segoe UI',Roboto,system-ui,sans-serif;color:#fff;padding-bottom:40px}
+.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff8 50%,transparent 51%),radial-gradient(1.6px 1.6px at 140px 90px,#ffe9a866 50%,transparent 51%),radial-gradient(1.8px 1.8px at 260px 40px,#fff5 50%,transparent 51%),radial-gradient(1.4px 1.4px at 380px 120px,#fff6 50%,transparent 51%),radial-gradient(2px 2px at 480px 60px,#ffd54a55 50%,transparent 51%),radial-gradient(1.6px 1.6px at 600px 140px,#fff5 50%,transparent 51%);background-size:700px 260px;opacity:.9}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px;position:relative}
+h1{margin:8px 0 4px;text-align:center;color:#ffd54a;font-size:clamp(34px,8vw,56px);text-shadow:0 3px 0 #7a4a00}
+.sub{margin:0 0 24px;text-align:center;color:#cfc6ff;font-size:clamp(14px,2.4vw,17px)}
+.shelf h2{color:#ffd54a;text-align:center;font-size:clamp(20px,4vw,28px);margin:0 0 16px}
+.cards{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.card{width:min(100%,330px);min-height:130px;border-radius:22px;padding:22px 18px;color:#fff;font-weight:800;font-size:clamp(18px,3.6vw,24px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;border:3px solid rgba(255,255,255,.25);transition:transform .12s,box-shadow .12s}
+.card:hover,.card:focus-visible{transform:translateY(-4px) scale(1.02);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.card .play{font-size:34px}
+.card .hint{font-size:13px;font-weight:600;opacity:.85}
+.footer{margin-top:26px;text-align:center;color:#8f84c9;font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="stars"></div>
-<header>
-  <h1>Мой кинотеатр</h1>
-  <p>Выбери мультсериал — и он откроется на отдельной странице</p>
-</header>
-<main>
-  <!-- Блок с телевизором скрыт, так как теперь переход по ссылке -->
-  <div id="tv-wrapper">
-    <div class="tv">
-      <div class="tv-body">
-        <div class="screen" id="screen">
-          <div id="placeholder"><div class="face">☺</div><div>Что смотрим?</div></div>
-          <iframe id="player" allowfullscreen title="Экран кинотеатра"></iframe>
-        </div>
-        <div class="tv-foot"><span id="status">Ничего не включено</span><span class="tv-knob"></span></div>
-      </div>
-    </div>
+<div class="wrap">
+<h1>Cookie</h1>
+<p class="sub">Выбери мультсериал — и откроется его страница с сериями</p>
 
-    <div id="pult">
-      <div class="progress-row">
-        <input type="range" id="seekbar" min="0" max="100" value="0" step="0.1" aria-label="Перемотка">
-        <span id="time">0:00 / 0:00</span>
-      </div>
-      <div class="btn-row">
-        <button class="btn big" id="bPlay" title="Пуск и пауза (пробел)">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M8 5v14l11-7z"/></svg>
-          Пуск / пауза
-        </button>
-        <button class="btn small" id="bBack" title="Назад на 10 секунд">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6V3L5 8l6 5v-3.2c3.3 0 6 2.3 6 5.2 0 .9-.3 1.8-.8 2.6l1.5 1.2c.8-1.1 1.3-2.4 1.3-3.8 0-4-3.6-7.2-8-7.2z"/></svg>
-          Назад 10 с
-        </button>
-        <button class="btn small" id="bFwd" title="Вперёд на 10 секунд">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6V3l6 5-6 5v-3.2c-3.3 0-6 2.3-6 5.2 0 .9.3 1.8.8 2.6l-1.5 1.2C5.5 17.7 5 16.4 5 15c0-4 3.6-7.2 8-7.2z"/></svg>
-          Вперёд 10 с
-        </button>
-        <button class="btn small" id="bRestart" title="Смотреть сначала">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7c3.3 0 6 2.2 6 5s-2.7 5-6 5-6-2.2-6-5H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-7-8-7z"/></svg>
-          Сначала
-        </button>
-        <button class="btn small" id="bVolDown" title="Тише">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4zm10.5 3L18 8.5v7L14.5 12z"/></svg>
-          Тише
-        </button>
-        <button class="btn small" id="bVolUp" title="Громче">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4zm11 .5h2v-2h2v2h2v2h-2v2h-2v-2h-2v-2z"/></svg>
-          Громче
-        </button>
-        <button class="btn small" id="bMute" title="Звук вкл/выкл">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4zm12.6 3l2.7-2.7-1.4-1.4L15.2 10.6 12.5 7.9l-1.4 1.4 2.7 2.7-2.7 2.7 1.4-1.4z"/></svg>
-          Звук вкл/выкл
-        </button>
-        <button class="btn small" id="bPrev" title="Прошлый мультсериал">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
-          Прошлый
-        </button>
-        <button class="btn small" id="bNext" title="Следующий мультсериал">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"/></svg>
-          Следующий
-        </button>
-        <button class="btn small" id="bFull" title="Во весь экран">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg>
-          Весь экран
-        </button>
-      </div>
-    </div>
-  </div>
+<div class="shelf">
+  <div class="cards" id="cards"></div>
+</div>
 
-  <div class="polka">
-    <h2>Мультсериалы</h2>
-    <div id="cards"></div>
-  </div>
-</main>
+<div class="footer">Серии выбираются на странице мультика</div>
+</div>
+
 <script>
 // ============================================================
-// СПИСОК МУЛЬТИКОВ — теперь это ссылки на страницы
-// { название: "Название", файл: "имя-страницы.html", цвет: "#7fb8e8" }
+//  СПИСОК МУЛЬТИКОВ — новый мультсериал добавляется ОДНОЙ строкой:
+//  { название:"Имя", файл:"страница.html", цвет:"#RRGGBB" },
 // ============================================================
-const МУЛЬТИКИ = [
-  { название: "Смешариктер", файл: "smeshariki.html", цвет: "#3fa66a" },
-  { название: "Аркадий Паровозов көмекке қарай жүр!", файл: "arkadiy.html", цвет: "#d94f35" },
+const МУЛЬТИКИ=[
+  { название:"Смешариктер", файл:"smeshariki.html", цвет:"#2fa56b" },
+  { название:"Аркадий Паровозов көмекке қарай жүр!", файл:"arkadiy.html", цвет:"#e0562b" }
 ];
 
-const cardsBox = document.getElementById("cards");
+function shade(hex,p){ const n=parseInt(hex.slice(1),16); let r=Math.max(0,Math.min(255,(n>>16)+p)),g=Math.max(0,Math.min(255,((n>>8)&255)+p)),b=Math.max(0,Math.min(255,(n&255)+p)); return '#'+((r<<16)|(g<<8)|b).toString(16).padStart(6,'0'); }
 
-МУЛЬТИКИ.forEach((м) => {
-  const card = document.createElement("a");
-  card.className = "card";
-  card.href = м.файл; // переход на страницу
-  card.style.background = м.цвет;
-  card.setAttribute("aria-label", "Смотреть: " + м.название);
-
-  const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  icon.setAttribute("viewBox", "0 0 24 24");
-  const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  p.setAttribute("d", "M4 5h16v14H4zm2 2v10h12V7zm3 1.5l5 3.5-5 3.5z");
-  icon.appendChild(p);
-
-  const name = document.createElement("div");
-  name.className = "name";
-  name.textContent = м.название;
-
-  const hint = document.createElement("div");
-  hint.className = "hint";
-  hint.textContent = "Смотреть ▸";
-
-  card.append(icon, name, hint);
-  cardsBox.appendChild(card);
-});
-
-// Кнопки пульта теперь не нужны, но можно оставить для красоты
-// или убрать из HTML, если они не используются.
-document.querySelectorAll(".btn").forEach(btn => {
-  btn.addEventListener("click", (e) => {
-    e.preventDefault();
-    alert("Теперь управление происходит на странице самого мультфильма");
-  });
+const box=document.getElementById('cards');
+МУЛЬТИКИ.forEach(m=>{
+  const a=document.createElement('a');
+  a.className='card';
+  a.href=m.файл;
+  a.style.background='linear-gradient(160deg,'+m.цвет+','+shade(m.цвет,-40)+')';
+  const p=document.createElement('div'); p.className='play'; p.textContent='▶';
+  const t=document.createElement('div'); t.textContent=m.название;
+  const h=document.createElement('div'); h.className='hint'; h.textContent='Смотреть ▸';
+  a.appendChild(p); a.appendChild(t); a.appendChild(h);
+  box.appendChild(a);
 });
 </script>
 </body>
